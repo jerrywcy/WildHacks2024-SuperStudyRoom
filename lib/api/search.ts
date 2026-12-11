@@ -1,7 +1,6 @@
 import { getOpenIntervalOnDate } from "@/lib/api/getOpenIntervalOnDate";
 import { SearchResult } from "@/lib/types";
 import { diff } from "@/app/utils";
-import { PrismaClient } from "@prisma/client";
 import { prisma } from "@/app/consts";
 
 export async function search(
@@ -25,13 +24,14 @@ export async function search(
     if (start.getTime() > openInterval.start.getTime())
       openInterval.start = start;
     if (end.getTime() < openInterval.end.getTime()) openInterval.end = end;
-    if (diff(openInterval.start, openInterval.end) <= time * 3600) continue;
+    // if (diff(openInterval.start, openInterval.end) <= time * 3600) continue;
 
     let reservations = await prisma.reservation.findMany({
       where: {
         study_room_id: room.id,
       },
     });
+    console.log(reservations);
     if (
       reservations.filter(
         (reservation) =>
